@@ -46,6 +46,14 @@
 
 ---
 
+## 진행 상황
+
+- Task 2~4를 Task 1보다 먼저 끝냈다. 맥이 없는 환경에서 만들었고, 작업 브랜치는 `main-a1bxyi`다.
+- Task 1에서 달라지는 점: 문서 커밋과 브랜치 만들기는 건너뛴다. `package.json`, `tsconfig.json`, `.gitignore`, `vitest.config.ts`가 이미 있으므로 템플릿으로 덮어쓰지 말고 합친다.
+- 맥에서 확인할 것: `fn ⌃ R`과 `fn ⌃ ⇧ 화살표`가 macOS 15에서도 동작하는지. Apple의 macOS 15용 문서를 열지 못해 확인하지 못했다.
+
+---
+
 ### Task 1: 프로젝트 뼈대와 창 띄우기 위험 확인
 
 가장 불확실한 부분을 먼저 확인한다. 여기서 막히면 다음으로 넘어가지 않는다.
@@ -101,7 +109,7 @@ export interface ShortcutSet { id: "recommended" | "basic"; title: string; group
 export const sets: ShortcutSet[];                          // [추천 20, 맥 기본 98]
 ```
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다.**
+- [x] **Step 1: 실패하는 테스트를 쓴다.**
 
 ```ts
 const items = (i: number) => sets[i].groups.flatMap(g => g.items);
@@ -126,11 +134,11 @@ test("앱 연결", () => {
 });
 ```
 
-- [ ] **Step 2: 실패를 확인한다.** `npm test` → `src/data/index`를 찾을 수 없음
-- [ ] **Step 3: 데이터를 옮긴다.** 추천 20은 설계 5장의 표, 맥 기본 98은 부록의 표를 순서와 제목 그대로 쓴다. `id`는 `rec-`나 `basic-`으로 시작하는 영문 이름이다. 추천 항목은 설계의 설명을 `description`에 넣고, 기본 항목은 빈 문자열로 둔다. 부록의 묶음 설명("macOS 15부터" 등)은 `note`에 넣는다. `keywords`에는 제목에 없는 말을 1~4개 넣고, 캡처 항목에는 모두 `스크린샷`을 넣는다. `code` 예: `` ` ``는 `Backquote`, ⌫는 `Backspace`, esc는 `Escape`, `,`는 `Comma`, 4는 `Digit4`.
-- [ ] **Step 4: 통과를 확인한다.** `npm test` → PASS
-- [ ] **Step 5: 표와 JSON을 한 줄씩 대조한다.** 테스트는 키를 잘못 옮긴 것을 잡지 못한다.
-- [ ] **Step 6: 커밋한다.** `git commit -m "feat: add macOS shortcut data"`
+- [x] **Step 2: 실패를 확인한다.** `npm test` → `src/data/index`를 찾을 수 없음
+- [x] **Step 3: 데이터를 옮긴다.** 추천 20은 설계 5장의 표, 맥 기본 98은 부록의 표를 순서와 제목 그대로 쓴다. `id`는 `rec-`나 `basic-`으로 시작하는 영문 이름이다. 추천 항목은 설계의 설명을 `description`에 넣고, 기본 항목은 빈 문자열로 둔다. 부록의 묶음 설명("macOS 15부터" 등)은 `note`에 넣는다. `keywords`에는 제목에 없는 말을 1~4개 넣고, 캡처 항목에는 모두 `스크린샷`을 넣는다. `code` 예: `` ` ``는 `Backquote`, ⌫는 `Backspace`, esc는 `Escape`, `,`는 `Comma`, 4는 `Digit4`.
+- [x] **Step 4: 통과를 확인한다.** `npm test` → PASS
+- [x] **Step 5: 표와 JSON을 한 줄씩 대조한다.** 테스트는 키를 잘못 옮긴 것을 잡지 못한다.
+- [x] **Step 6: 커밋한다.** `git commit -m "feat: add macOS shortcut data"`
 
 ---
 
@@ -157,7 +165,7 @@ export function readHotkey(e: Pick<KeyboardEvent,
   "code" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey">): RecordResult;
 ```
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다.** `ev(code, ...mods)`는 위 다섯 필드를 채우는 테스트용 함수다.
+- [x] **Step 1: 실패하는 테스트를 쓴다.** `ev(code, ...mods)`는 위 다섯 필드를 채우는 테스트용 함수다.
 
 ```ts
 test("표시", () => {
@@ -189,10 +197,10 @@ test("한글 입력 상태여도 키 위치로 읽음", () => {
 });
 ```
 
-- [ ] **Step 2: 실패를 확인한다.** `npm test -- keys`
-- [ ] **Step 3: `src/keys.ts`를 구현한다.** 겹침 검사는 `sets` 전체를 조합 키 순서와 상관없이 비교한다. 저장 형식의 순서는 Control, Alt, Shift, Command다.
-- [ ] **Step 4: 통과를 확인한다.** `npm test -- keys` → PASS
-- [ ] **Step 5: 커밋한다.** `git commit -m "feat: add key formatting and hotkey rules"`
+- [x] **Step 2: 실패를 확인한다.** `npm test -- keys`
+- [x] **Step 3: `src/keys.ts`를 구현한다.** 겹침 검사는 `sets` 전체를 조합 키 순서와 상관없이 비교한다. 저장 형식의 순서는 Control, Alt, Shift, Command다.
+- [x] **Step 4: 통과를 확인한다.** `npm test -- keys` → PASS
+- [x] **Step 5: 커밋한다.** `git commit -m "feat: add key formatting and hotkey rules"`
 
 ---
 
@@ -212,7 +220,7 @@ export function searchGroups(sets: ShortcutSet[], query: string): Group[];   // 
 export function orderGroups(groups: Group[], bundleId: string | null): Group[];
 ```
 
-- [ ] **Step 1: 실패하는 테스트를 쓴다.** `ids(q)`는 `searchGroups(sets, q)`의 항목 제목을 모은 배열이다.
+- [x] **Step 1: 실패하는 테스트를 쓴다.** `ids(q)`는 `searchGroups(sets, q)`의 항목 제목을 모은 배열이다.
 
 ```ts
 test.each([
@@ -232,10 +240,10 @@ test("순서", () => {
 });
 ```
 
-- [ ] **Step 2: 실패를 확인한다.** `npm test -- search order`
-- [ ] **Step 3: 구현한다.** `toJamo`는 소문자로 바꾸고 공백을 없앤 뒤 한글을 낱자로 푼다. 초성과 받침은 같은 글자로 맞추고 겹받침과 겹모음은 둘로 나눈다(`ㄳ`→`ㄱㅅ`, `ㅘ`→`ㅗㅏ`). 그래야 `스클`이 `스크린샷`의 앞부분과 맞는다. 제목, 설명, 추가 검색어, 키 기호, 키 이름(`command cmd option alt control ctrl shift fn`)을 각각 `toJamo`로 바꿔 부분 일치로 찾는다.
-- [ ] **Step 4: 통과를 확인한다.** `npm test` → 전체 PASS
-- [ ] **Step 5: 커밋한다.** `git commit -m "feat: add search and app-aware ordering"`
+- [x] **Step 2: 실패를 확인한다.** `npm test -- search order`
+- [x] **Step 3: 구현한다.** `toJamo`는 소문자로 바꾸고 공백을 없앤 뒤 한글을 낱자로 푼다. 초성과 받침은 같은 글자로 맞추고 겹받침과 겹모음은 둘로 나눈다(`ㄳ`→`ㄱㅅ`, `ㅘ`→`ㅗㅏ`). 그래야 `스클`이 `스크린샷`의 앞부분과 맞는다. 제목, 설명, 추가 검색어, 키 기호, 키 이름(`command cmd option alt control ctrl shift fn`)을 각각 `toJamo`로 바꿔 부분 일치로 찾는다.
+- [x] **Step 4: 통과를 확인한다.** `npm test` → 전체 PASS
+- [x] **Step 5: 커밋한다.** `git commit -m "feat: add search and app-aware ordering"`
 
 ---
 
