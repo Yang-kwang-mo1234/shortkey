@@ -24,7 +24,7 @@ export interface Group {
 }
 
 export interface ShortcutSet {
-  id: "recommended" | "basic";
+  id: "app" | "recommended" | "basic";
   title: string;
   groups: Group[];
 }

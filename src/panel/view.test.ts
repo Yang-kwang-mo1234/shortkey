@@ -1,8 +1,19 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { sets } from "../data";
+import type { AppShortcuts } from "../menu";
 import { createPanel, type PanelView } from "./view";
 
-const on = { close: vi.fn(), settings: vi.fn() };
+const on = { close: vi.fn(), settings: vi.fn(), allowAccess: vi.fn() };
+const safari = { pid: 1, name: "Safari", bundleId: "com.apple.Safari" };
+const finder = { pid: 2, name: "Finder", bundleId: "com.apple.finder" };
+const menuItem = { virtualKey: null, glyph: null, modifiers: 0 };
+const menu: AppShortcuts = {
+  status: "ok",
+  items: [
+    { ...menuItem, path: ["파일"], title: "새로운 탭", char: "T" },
+    { ...menuItem, path: ["방문 기록"], title: "방문 기록 보기", char: "Y" },
+  ],
+};
 let root: HTMLElement;
 let panel: PanelView;
 
@@ -87,18 +98,92 @@ test("검색 중에 탭을 고르면 검색을 지우고 그 탭을 보여줌", 
 test("다시 열기", () => {
   tab("맥 기본 98").click();
   type("캡처");
-  panel.reset("com.apple.Safari");
+  panel.reset(safari);
   expect(search().value).toBe("");
-  expect(selected()).toBe("추천 20");
+  expect(selected()).toBe("Safari");
+  tab("추천 20").click();
   expect(groups()[0]).toContain("웹 페이지 볼 때");
   panel.reset(null);
   expect(groups()[0]).toContain("창이 너무 많을 때");
 });
 
 test("맥 기본 탭도 쓰던 앱을 먼저 보여줌", () => {
-  panel.reset("com.apple.finder");
+  panel.reset(finder);
   tab("맥 기본 98").click();
   expect(groups()[0]).toContain("Finder");
+});
+
+test("첫 화면은 쓰던 앱의 단축키", () => {
+  panel.reset(safari);
+  expect(shown()).toHaveLength(0);
+  expect(root.textContent).toContain("Safari의 단축키를 읽고 있어요");
+  panel.setAppShortcuts(menu);
+  expect(selected()).toBe("Safari 2");
+  expect(groups()).toEqual(["파일", "방문 기록"]);
+  expect(shown()).toHaveLength(2);
+});
+
+test("앱 탭이 있으면 ⌘1은 앱, ⌘2는 추천, ⌘3은 맥 기본", () => {
+  panel.reset(safari);
+  panel.setAppShortcuts(menu);
+  press({ code: "Digit3", metaKey: true });
+  expect(selected()).toBe("맥 기본 98");
+  press({ code: "Digit2", metaKey: true });
+  expect(selected()).toBe("추천 20");
+  press({ code: "Digit1", metaKey: true });
+  expect(selected()).toBe("Safari 2");
+});
+
+test("앱 단축키도 검색되고 먼저 나옴", () => {
+  panel.reset(safari);
+  panel.setAppShortcuts(menu);
+  type("탭");
+  expect(groups()[0]).toBe("파일");
+  expect(shown()[0].textContent).toContain("새로운 탭");
+});
+
+test("읽는 중에 다른 탭으로 갔으면 그 탭에 머무름", () => {
+  panel.reset(safari);
+  tab("맥 기본 98").click();
+  panel.setAppShortcuts(menu);
+  expect(selected()).toBe("맥 기본 98");
+  expect(shown()).toHaveLength(98);
+});
+
+test("읽는 중에 검색했으면 결과에 앱 단축키를 더함", () => {
+  panel.reset(safari);
+  type("방문기록");
+  expect(shown()).toHaveLength(0);
+  panel.setAppShortcuts(menu);
+  expect(shown()).toHaveLength(1);
+});
+
+test("권한이 없으면 허용 버튼과 추천 목록", () => {
+  panel.reset(safari);
+  panel.setAppShortcuts({ status: "denied" });
+  expect(root.textContent).toContain("손쉬운 사용 권한이 필요해요");
+  expect(shown()).toHaveLength(20);
+  [...root.querySelectorAll("button")].find((b) => b.textContent === "권한 허용하기")!.click();
+  expect(on.allowAccess).toHaveBeenCalledTimes(1);
+});
+
+test.each<[string, AppShortcuts]>([
+  ["Safari의 단축키를 읽지 못했어요", { status: "failed" }],
+  ["Safari의 메뉴에는 단축키가 없어요", { status: "ok", items: [] }],
+])("%s", (message, result) => {
+  panel.reset(safari);
+  panel.setAppShortcuts(result);
+  expect(root.textContent).toContain(message);
+  expect(shown()).toHaveLength(20);
+});
+
+test("다른 앱에서 열면 앞 앱의 단축키가 남지 않음", () => {
+  panel.reset(safari);
+  panel.setAppShortcuts(menu);
+  panel.reset(finder);
+  expect(selected()).toBe("Finder");
+  type("방문 기록 보기");
+  expect(shown()).toHaveLength(0);
 });
 
 test("esc", () => {
