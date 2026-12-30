@@ -1,6 +1,6 @@
 import type { Group, Shortcut, ShortcutSet } from "../data/types";
 import { el } from "../dom";
-import { fromAccelerator, keyLabels } from "../keys";
+import { acceleratorLabels, keyLabels } from "../keys";
 import { orderGroups } from "../order";
 import { searchGroups } from "../search";
 
@@ -104,7 +104,7 @@ export function createPanel(
       search.focus();
     },
     setHotkey(accelerator) {
-      hotkey.textContent = `${keyLabels(fromAccelerator(accelerator)).join("")} 열고 닫기`;
+      hotkey.textContent = `${acceleratorLabels(accelerator).join("")} 열고 닫기`;
     },
   };
 }

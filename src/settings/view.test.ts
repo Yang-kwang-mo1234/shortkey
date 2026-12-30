@@ -47,6 +47,13 @@ test("처음 상태", () => {
   expect(root.textContent).toContain("어디서든 ⌃⌥K를 누르면 단축키가 보여요");
 });
 
+test("설정 파일에 잘못 적힌 키는 적힌 그대로 표시", async () => {
+  api.getSettings.mockResolvedValueOnce({ hotkey: "Control+Foo+KeyK", onboarded: true });
+  await createSettings(root, api);
+  expect(hotkey()).toBe("Control+Foo+KeyK");
+  expect(root.textContent).toContain("어디서든 Control+Foo+KeyK를 누르면");
+});
+
 test("변경 클릭", () => {
   button("변경").click();
   expect(api.startRecording).toHaveBeenCalledTimes(1);

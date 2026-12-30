@@ -282,6 +282,8 @@ fn set_hotkey(
         };
         if let Err(e) = undone {
             eprintln!("failed to restore the previous hotkey: {e}");
+            // The new key is the one that still works, so the next change has to drop it.
+            inner.registered = Some(accelerator);
         }
         return Err(SAVE_FAILED.into());
     }
