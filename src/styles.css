@@ -1,0 +1,268 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f7f7f5, #1f2023);
+  --surface: light-dark(#ffffff, #2b2c30);
+  --line: light-dark(#e1e1dd, #3a3b40);
+  --text: light-dark(#1d1e20, #ececee);
+  --muted: light-dark(#62656b, #a2a5ac);
+  --accent: light-dark(#0b6e5f, #5cc9b4);
+  --accent-text: light-dark(#ffffff, #10201d);
+  --error: light-dark(#b3261e, #ff9a90);
+  font: 13px/1.4 -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  font: 12px/18px -apple-system, sans-serif;
+  text-align: center;
+}
+
+/* Shortcut panel */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.panel header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px 6px 20px;
+}
+
+.panel header input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: 20px/1.4 -apple-system, "Apple SD Gothic Neo", sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.panel header input::placeholder {
+  color: var(--muted);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.icon:hover {
+  background: var(--line);
+}
+
+.panel nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel [role="tab"] {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+}
+
+.panel [role="tab"]:hover {
+  background: var(--line);
+}
+
+.panel [role="tab"][aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.panel main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 20px;
+}
+
+/* Inside the scrolling element: columns in a box of fixed height overflow sideways. */
+.columns {
+  columns: 2;
+  column-gap: 28px;
+}
+
+.panel section {
+  break-inside: avoid;
+  padding-bottom: 12px;
+}
+
+.panel h2 {
+  margin: 0;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.panel h2 small {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.keys {
+  display: inline-flex;
+  flex: 0 0 108px;
+  gap: 3px;
+}
+
+.title {
+  flex: none;
+}
+
+.description {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  padding: 140px 0;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.panel footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Settings window */
+
+.settings {
+  padding: 20px 24px;
+}
+
+.settings p {
+  margin: 0;
+}
+
+.settings .intro {
+  padding-bottom: 18px;
+  font-size: 15px;
+}
+
+.settings section {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings [data-hotkey],
+.settings label {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.settings button {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.settings button:hover {
+  border-color: var(--muted);
+}
+
+.settings [role="switch"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* Keeps its height while empty, so the window does not jump. */
+.settings [role="status"] {
+  min-height: 1.4em;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.settings [role="status"].error,
+.settings [role="alert"] {
+  color: var(--error);
+}
