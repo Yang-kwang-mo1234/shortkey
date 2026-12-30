@@ -1,0 +1,144 @@
+{
+  "id": "basic",
+  "title": "맥 기본 98",
+  "groups": [
+    {
+      "id": "basic-essentials",
+      "title": "기본 조작",
+      "items": [
+        { "id": "basic-cut", "keys": { "mods": [ "cmd" ], "code": "KeyX" }, "title": "오려두기", "description": "", "keywords": [ "잘라내기", "자르기", "cut" ] },
+        { "id": "basic-copy", "keys": { "mods": [ "cmd" ], "code": "KeyC" }, "title": "복사하기", "description": "", "keywords": [ "카피", "copy" ] },
+        { "id": "basic-paste", "keys": { "mods": [ "cmd" ], "code": "KeyV" }, "title": "붙여넣기", "description": "", "keywords": [ "붙이기", "paste" ] },
+        { "id": "basic-undo", "keys": { "mods": [ "cmd" ], "code": "KeyZ" }, "title": "실행 취소", "description": "", "keywords": [ "되돌리기", "undo" ] },
+        { "id": "basic-redo", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyZ" }, "title": "실행 복귀", "description": "", "keywords": [ "다시 실행", "redo" ] },
+        { "id": "basic-select-all", "keys": { "mods": [ "cmd" ], "code": "KeyA" }, "title": "모두 선택", "description": "", "keywords": [ "전체 선택", "select all" ] },
+        { "id": "basic-find", "keys": { "mods": [ "cmd" ], "code": "KeyF" }, "title": "찾기", "description": "", "keywords": [ "검색", "find" ] },
+        { "id": "basic-find-next", "keys": { "mods": [ "cmd" ], "code": "KeyG" }, "title": "다음 찾기", "description": "", "keywords": [ "검색", "다음 결과" ] },
+        { "id": "basic-find-previous", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyG" }, "title": "이전 찾기", "description": "", "keywords": [ "검색", "이전 결과" ] },
+        { "id": "basic-open", "keys": { "mods": [ "cmd" ], "code": "KeyO" }, "title": "열기", "description": "", "keywords": [ "불러오기", "파일", "open" ] },
+        { "id": "basic-print", "keys": { "mods": [ "cmd" ], "code": "KeyP" }, "title": "인쇄하기", "description": "", "keywords": [ "프린트", "출력", "print" ] },
+        { "id": "basic-save", "keys": { "mods": [ "cmd" ], "code": "KeyS" }, "title": "저장하기", "description": "", "keywords": [ "세이브", "save" ] },
+        { "id": "basic-save-as", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyS" }, "title": "다른 이름으로 저장 또는 복제", "description": "", "keywords": [ "사본", "복사본", "save as" ] },
+        { "id": "basic-new-tab", "keys": { "mods": [ "cmd" ], "code": "KeyT" }, "title": "새 탭 열기", "description": "", "keywords": [ "탭 추가", "브라우저", "new tab" ] },
+        { "id": "basic-close-window", "keys": { "mods": [ "cmd" ], "code": "KeyW" }, "title": "창 닫기", "description": "", "keywords": [ "탭 닫기", "close" ] },
+        { "id": "basic-quit-app", "keys": { "mods": [ "cmd" ], "code": "KeyQ" }, "title": "앱 종료하기", "description": "", "keywords": [ "끄기", "나가기", "quit" ] }
+      ]
+    },
+    {
+      "id": "basic-apps-windows",
+      "title": "앱과 창",
+      "items": [
+        { "id": "basic-hide-app", "keys": { "mods": [ "cmd" ], "code": "KeyH" }, "title": "쓰던 앱 가리기", "description": "", "keywords": [ "숨기기", "hide" ] },
+        { "id": "basic-minimize", "keys": { "mods": [ "cmd" ], "code": "KeyM" }, "title": "창을 Dock으로 최소화", "description": "", "keywords": [ "내리기", "독", "minimize" ] },
+        { "id": "basic-minimize-all", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyM" }, "title": "쓰던 앱의 창 모두 최소화", "description": "", "keywords": [ "전체", "독", "minimize" ] },
+        { "id": "basic-close-all", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyW" }, "title": "쓰던 앱의 창 모두 닫기", "description": "", "keywords": [ "전체", "모든 창" ] },
+        { "id": "basic-switch-app", "keys": { "mods": [ "cmd" ], "code": "Tab" }, "title": "다른 앱으로 전환", "description": "", "keywords": [ "앱 전환", "바꾸기", "command tab" ] },
+        { "id": "basic-full-screen", "keys": { "mods": [ "ctrl", "cmd" ], "code": "KeyF" }, "title": "전체 화면 켜고 끄기", "description": "", "keywords": [ "최대화", "전체화면", "full screen" ] },
+        { "id": "basic-mission-control", "keys": { "mods": [ "ctrl" ], "code": "ArrowUp" }, "title": "Mission Control 열기", "description": "", "keywords": [ "미션 컨트롤", "모든 창", "데스크탑" ] },
+        { "id": "basic-app-expose", "keys": { "mods": [ "ctrl" ], "code": "ArrowDown" }, "title": "쓰던 앱의 창 모두 보기", "description": "", "keywords": [ "엑스포제", "창 목록" ] },
+        { "id": "basic-show-desktop", "keys": { "mods": [ "fn" ], "code": "KeyH" }, "title": "데스크탑 보기", "description": "", "keywords": [ "바탕화면", "desktop" ] }
+      ]
+    },
+    {
+      "id": "basic-tiling",
+      "title": "창 배치",
+      "note": "macOS 15부터",
+      "items": [
+        { "id": "basic-window-center", "keys": { "mods": [ "fn", "ctrl" ], "code": "KeyC" }, "title": "창을 가운데로", "description": "", "keywords": [ "중앙", "정렬" ] },
+        { "id": "basic-window-right", "keys": { "mods": [ "fn", "ctrl" ], "code": "ArrowRight" }, "title": "창을 오른쪽 반에", "description": "", "keywords": [ "우측", "화면 분할", "나란히" ] },
+        { "id": "basic-window-top", "keys": { "mods": [ "fn", "ctrl" ], "code": "ArrowUp" }, "title": "창을 위쪽 반에", "description": "", "keywords": [ "상단", "화면 분할" ] },
+        { "id": "basic-window-bottom", "keys": { "mods": [ "fn", "ctrl" ], "code": "ArrowDown" }, "title": "창을 아래쪽 반에", "description": "", "keywords": [ "하단", "화면 분할" ] },
+        { "id": "basic-window-restore", "keys": { "mods": [ "fn", "ctrl" ], "code": "KeyR" }, "title": "창을 이전 크기로", "description": "", "keywords": [ "복원", "원래대로", "되돌리기" ] },
+        { "id": "basic-arrange-left-right", "keys": { "mods": [ "fn", "ctrl", "shift" ], "code": "ArrowLeft" }, "title": "두 창을 좌우로, 쓰던 창은 왼쪽", "description": "", "keywords": [ "화면 분할", "나란히", "좌측" ] },
+        { "id": "basic-arrange-right-left", "keys": { "mods": [ "fn", "ctrl", "shift" ], "code": "ArrowRight" }, "title": "두 창을 좌우로, 쓰던 창은 오른쪽", "description": "", "keywords": [ "화면 분할", "나란히", "우측" ] },
+        { "id": "basic-arrange-top-bottom", "keys": { "mods": [ "fn", "ctrl", "shift" ], "code": "ArrowUp" }, "title": "두 창을 위아래로, 쓰던 창은 위", "description": "", "keywords": [ "화면 분할", "상하", "상단" ] },
+        { "id": "basic-arrange-bottom-top", "keys": { "mods": [ "fn", "ctrl", "shift" ], "code": "ArrowDown" }, "title": "두 창을 위아래로, 쓰던 창은 아래", "description": "", "keywords": [ "화면 분할", "상하", "하단" ] }
+      ]
+    },
+    {
+      "id": "basic-system",
+      "title": "시스템",
+      "items": [
+        { "id": "basic-spotlight", "keys": { "mods": [ "cmd" ], "code": "Space" }, "title": "Spotlight 검색", "description": "", "keywords": [ "스포트라이트", "찾기" ] },
+        { "id": "basic-spotlight-finder", "keys": { "mods": [ "alt", "cmd" ], "code": "Space" }, "title": "Finder 창에서 Spotlight 검색", "description": "", "keywords": [ "파일 찾기", "스포트라이트" ] },
+        { "id": "basic-emoji", "keys": { "mods": [ "ctrl", "cmd" ], "code": "Space" }, "title": "이모티콘과 기호 넣기", "description": "", "keywords": [ "이모지", "특수문자", "emoji" ] },
+        { "id": "basic-capture-screen", "keys": { "mods": [ "shift", "cmd" ], "code": "Digit3" }, "title": "전체 화면 캡처", "description": "", "keywords": [ "스크린샷", "화면 저장", "screenshot" ] },
+        { "id": "basic-capture-area", "keys": { "mods": [ "shift", "cmd" ], "code": "Digit4" }, "title": "선택한 부분 캡처", "description": "", "keywords": [ "스크린샷", "영역", "screenshot" ] },
+        { "id": "basic-capture-tools", "keys": { "mods": [ "shift", "cmd" ], "code": "Digit5" }, "title": "캡처와 화면 기록 도구", "description": "", "keywords": [ "스크린샷", "녹화", "동영상", "screenshot" ] },
+        { "id": "basic-quick-note", "keys": { "mods": [ "fn" ], "code": "KeyQ" }, "title": "빠른 메모 쓰기", "description": "", "keywords": [ "메모장", "노트", "quick note" ] },
+        { "id": "basic-control-center", "keys": { "mods": [ "fn" ], "code": "KeyC" }, "title": "제어 센터 열기", "description": "", "keywords": [ "제어센터", "와이파이", "블루투스" ] },
+        { "id": "basic-notification-center", "keys": { "mods": [ "fn" ], "code": "KeyN" }, "title": "알림 센터 열기", "description": "", "keywords": [ "알림센터", "위젯" ] },
+        { "id": "basic-dictation", "keys": { "mods": [ "fn" ], "code": "KeyD" }, "title": "받아쓰기 시작하고 끝내기", "description": "", "keywords": [ "음성 입력", "마이크", "dictation" ] },
+        { "id": "basic-toggle-dock", "keys": { "mods": [ "fn" ], "code": "KeyA" }, "title": "Dock 보기와 가리기", "description": "", "keywords": [ "독", "숨기기" ] },
+        { "id": "basic-dock-autohide", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyD" }, "title": "Dock 자동 가리기 켜고 끄기", "description": "", "keywords": [ "독", "숨기기" ] },
+        { "id": "basic-input-source", "keys": { "mods": [ "ctrl" ], "code": "Space" }, "title": "이전 입력 소스로 전환", "description": "", "keywords": [ "한영 전환", "한글", "영어", "언어" ] },
+        { "id": "basic-log-out", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyQ" }, "title": "로그아웃하기", "description": "", "keywords": [ "계정", "나가기", "logout" ] },
+        { "id": "basic-accessibility", "keys": { "mods": [ "alt", "cmd" ], "code": "F5" }, "title": "손쉬운 사용 단축키 열기", "description": "", "keywords": [ "접근성", "보이스오버", "확대" ] }
+      ]
+    },
+    {
+      "id": "basic-finder",
+      "title": "Finder",
+      "note": "Finder에서",
+      "bundleId": "com.apple.finder",
+      "items": [
+        { "id": "basic-finder-new-window", "keys": { "mods": [ "cmd" ], "code": "KeyN" }, "title": "새 Finder 창", "description": "", "keywords": [ "파인더", "윈도우" ] },
+        { "id": "basic-finder-new-folder", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyN" }, "title": "새 폴더 만들기", "description": "", "keywords": [ "폴더 생성", "new folder" ] },
+        { "id": "basic-finder-info", "keys": { "mods": [ "cmd" ], "code": "KeyI" }, "title": "파일 정보 보기", "description": "", "keywords": [ "크기", "용량", "정보 가져오기" ] },
+        { "id": "basic-finder-quick-look", "keys": { "mods": [], "code": "Space" }, "title": "파일 훑어보기", "description": "", "keywords": [ "미리보기", "quick look" ] },
+        { "id": "basic-finder-icon-view", "keys": { "mods": [ "cmd" ], "code": "Digit1" }, "title": "아이콘으로 보기", "description": "", "keywords": [ "보기 방식", "icon" ] },
+        { "id": "basic-finder-list-view", "keys": { "mods": [ "cmd" ], "code": "Digit2" }, "title": "목록으로 보기", "description": "", "keywords": [ "보기 방식", "list" ] },
+        { "id": "basic-finder-column-view", "keys": { "mods": [ "cmd" ], "code": "Digit3" }, "title": "계층으로 보기", "description": "", "keywords": [ "보기 방식", "컬럼", "column" ] },
+        { "id": "basic-finder-gallery-view", "keys": { "mods": [ "cmd" ], "code": "Digit4" }, "title": "갤러리로 보기", "description": "", "keywords": [ "보기 방식", "gallery" ] },
+        { "id": "basic-finder-back", "keys": { "mods": [ "cmd" ], "code": "BracketLeft" }, "title": "이전 폴더로", "description": "", "keywords": [ "뒤로" ] },
+        { "id": "basic-finder-forward", "keys": { "mods": [ "cmd" ], "code": "BracketRight" }, "title": "다음 폴더로", "description": "", "keywords": [ "앞으로" ] },
+        { "id": "basic-finder-parent", "keys": { "mods": [ "cmd" ], "code": "ArrowUp" }, "title": "상위 폴더 열기", "description": "", "keywords": [ "위로", "부모 폴더" ] },
+        { "id": "basic-finder-open-item", "keys": { "mods": [ "cmd" ], "code": "ArrowDown" }, "title": "선택한 항목 열기", "description": "", "keywords": [ "들어가기", "파일 열기" ] },
+        { "id": "basic-finder-trash", "keys": { "mods": [ "cmd" ], "code": "Backspace" }, "title": "휴지통으로 옮기기", "description": "", "keywords": [ "삭제", "지우기", "버리기" ] },
+        { "id": "basic-finder-empty-trash", "keys": { "mods": [ "shift", "cmd" ], "code": "Backspace" }, "title": "휴지통 비우기", "description": "", "keywords": [ "삭제", "지우기", "완전히" ] },
+        { "id": "basic-finder-go-to", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyG" }, "title": "경로로 폴더 이동", "description": "", "keywords": [ "주소", "path" ] },
+        { "id": "basic-finder-home", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyH" }, "title": "홈 폴더 열기", "description": "", "keywords": [ "사용자 폴더", "home" ] },
+        { "id": "basic-finder-desktop", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyD" }, "title": "데스크탑 폴더 열기", "description": "", "keywords": [ "바탕화면", "desktop" ] },
+        { "id": "basic-finder-documents", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyO" }, "title": "문서 폴더 열기", "description": "", "keywords": [ "도큐먼트", "documents" ] },
+        { "id": "basic-finder-icloud", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyI" }, "title": "iCloud Drive 열기", "description": "", "keywords": [ "아이클라우드", "클라우드" ] },
+        { "id": "basic-finder-airdrop", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyR" }, "title": "AirDrop 열기", "description": "", "keywords": [ "에어드롭", "파일 보내기" ] },
+        { "id": "basic-finder-preview", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyP" }, "title": "미리보기 패널 보기와 가리기", "description": "", "keywords": [ "preview", "오른쪽" ] },
+        { "id": "basic-finder-path-bar", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyP" }, "title": "경로 막대 보기와 가리기", "description": "", "keywords": [ "주소", "위치", "path" ] },
+        { "id": "basic-finder-sidebar", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyS" }, "title": "사이드바 보기와 가리기", "description": "", "keywords": [ "옆 막대", "왼쪽" ] },
+        { "id": "basic-finder-status-bar", "keys": { "mods": [ "cmd" ], "code": "Slash" }, "title": "상태 막대 보기와 가리기", "description": "", "keywords": [ "용량", "개수" ] },
+        { "id": "basic-finder-view-options", "keys": { "mods": [ "cmd" ], "code": "KeyJ" }, "title": "보기 옵션 열기", "description": "", "keywords": [ "아이콘 크기", "정렬" ] },
+        { "id": "basic-finder-connect-server", "keys": { "mods": [ "cmd" ], "code": "KeyK" }, "title": "서버에 연결", "description": "", "keywords": [ "네트워크", "NAS", "공유 폴더" ] },
+        { "id": "basic-finder-eject", "keys": { "mods": [ "cmd" ], "code": "KeyE" }, "title": "디스크 추출하기", "description": "", "keywords": [ "꺼내기", "USB", "외장" ] },
+        { "id": "basic-finder-alias", "keys": { "mods": [ "ctrl", "cmd" ], "code": "KeyA" }, "title": "가상본 만들기", "description": "", "keywords": [ "바로가기", "별칭", "alias" ] },
+        { "id": "basic-finder-computer", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyC" }, "title": "컴퓨터 창 열기", "description": "", "keywords": [ "디스크", "드라이브" ] },
+        { "id": "basic-finder-utilities", "keys": { "mods": [ "shift", "cmd" ], "code": "KeyU" }, "title": "유틸리티 폴더 열기", "description": "", "keywords": [ "터미널", "활성 상태 보기" ] }
+      ]
+    },
+    {
+      "id": "basic-text",
+      "title": "글자와 커서",
+      "note": "앱에 따라 다를 수 있음",
+      "items": [
+        { "id": "basic-text-bold", "keys": { "mods": [ "cmd" ], "code": "KeyB" }, "title": "굵게", "description": "", "keywords": [ "볼드", "진하게", "bold" ] },
+        { "id": "basic-text-italic", "keys": { "mods": [ "cmd" ], "code": "KeyI" }, "title": "기울임꼴", "description": "", "keywords": [ "이탤릭", "기울이기", "italic" ] },
+        { "id": "basic-text-underline", "keys": { "mods": [ "cmd" ], "code": "KeyU" }, "title": "밑줄", "description": "", "keywords": [ "언더라인", "underline" ] },
+        { "id": "basic-text-line-start", "keys": { "mods": [ "cmd" ], "code": "ArrowLeft" }, "title": "줄 처음으로", "description": "", "keywords": [ "커서", "행", "이동" ] },
+        { "id": "basic-text-document-start", "keys": { "mods": [ "cmd" ], "code": "ArrowUp" }, "title": "문서 처음으로", "description": "", "keywords": [ "맨 위", "커서", "이동" ] },
+        { "id": "basic-text-document-end", "keys": { "mods": [ "cmd" ], "code": "ArrowDown" }, "title": "문서 끝으로", "description": "", "keywords": [ "맨 아래", "커서", "이동" ] },
+        { "id": "basic-text-previous-word", "keys": { "mods": [ "alt" ], "code": "ArrowLeft" }, "title": "이전 단어로", "description": "", "keywords": [ "커서", "이동", "왼쪽" ] },
+        { "id": "basic-text-next-word", "keys": { "mods": [ "alt" ], "code": "ArrowRight" }, "title": "다음 단어로", "description": "", "keywords": [ "커서", "이동", "오른쪽" ] },
+        { "id": "basic-select-line-start", "keys": { "mods": [ "shift", "cmd" ], "code": "ArrowLeft" }, "title": "줄 처음까지 선택", "description": "", "keywords": [ "행", "블록", "왼쪽" ] },
+        { "id": "basic-select-line-end", "keys": { "mods": [ "shift", "cmd" ], "code": "ArrowRight" }, "title": "줄 끝까지 선택", "description": "", "keywords": [ "행", "블록", "오른쪽" ] },
+        { "id": "basic-select-document-start", "keys": { "mods": [ "shift", "cmd" ], "code": "ArrowUp" }, "title": "문서 처음까지 선택", "description": "", "keywords": [ "맨 위", "블록" ] },
+        { "id": "basic-select-document-end", "keys": { "mods": [ "shift", "cmd" ], "code": "ArrowDown" }, "title": "문서 끝까지 선택", "description": "", "keywords": [ "맨 아래", "블록" ] },
+        { "id": "basic-select-previous-word", "keys": { "mods": [ "alt", "shift" ], "code": "ArrowLeft" }, "title": "앞 단어까지 선택", "description": "", "keywords": [ "블록", "왼쪽" ] },
+        { "id": "basic-select-next-word", "keys": { "mods": [ "alt", "shift" ], "code": "ArrowRight" }, "title": "뒤 단어까지 선택", "description": "", "keywords": [ "블록", "오른쪽" ] },
+        { "id": "basic-forward-delete", "keys": { "mods": [ "fn" ], "code": "Backspace" }, "title": "커서 뒤 글자 지우기", "description": "", "keywords": [ "삭제", "앞으로 지우기", "delete" ] },
+        { "id": "basic-kill-line", "keys": { "mods": [ "ctrl" ], "code": "KeyK" }, "title": "커서부터 줄 끝까지 잘라내기", "description": "", "keywords": [ "삭제", "지우기", "행" ] },
+        { "id": "basic-page-up", "keys": { "mods": [ "fn" ], "code": "ArrowUp" }, "title": "한 화면 위로", "description": "", "keywords": [ "스크롤", "페이지 위로", "page up" ] },
+        { "id": "basic-page-down", "keys": { "mods": [ "fn" ], "code": "ArrowDown" }, "title": "한 화면 아래로", "description": "", "keywords": [ "스크롤", "페이지 아래로", "page down" ] },
+        { "id": "basic-copy-style", "keys": { "mods": [ "alt", "cmd" ], "code": "KeyC" }, "title": "스타일 복사하기", "description": "", "keywords": [ "서식 복사", "글꼴", "색" ] }
+      ]
+    }
+  ]
+}
