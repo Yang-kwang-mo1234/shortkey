@@ -161,7 +161,7 @@ test("읽는 중에 검색했으면 결과에 앱 단축키를 더함", () => {
 test("권한이 없으면 허용 버튼과 추천 목록", () => {
   panel.reset(safari);
   panel.setAppShortcuts({ status: "denied" });
-  expect(root.textContent).toContain("손쉬운 사용 권한이 필요해요");
+  expect(root.textContent).toContain("Safari의 단축키를 보려면 설정의 ‘시스템 및 앱 보호 기능 오버라이드’에서 Shortkey를 켜 주세요");
   expect(shown()).toHaveLength(20);
   [...root.querySelectorAll("button")].find((b) => b.textContent === "권한 허용하기")!.click();
   expect(on.allowAccess).toHaveBeenCalledTimes(1);

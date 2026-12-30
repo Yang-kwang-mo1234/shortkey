@@ -91,7 +91,7 @@ export function createPanel(
     if (appShortcuts?.status === "denied") {
       const allow = el("button", { type: "button", text: "권한 허용하기" });
       allow.addEventListener("click", () => on.allowAccess());
-      const text = `${app?.name}의 단축키를 보려면 손쉬운 사용 권한이 필요해요`;
+      const text = `${app?.name}의 단축키를 보려면 설정의 ‘시스템 및 앱 보호 기능 오버라이드’에서 Shortkey를 켜 주세요`;
       return el("div", { class: "notice", role: "status" }, el("span", { text }), allow);
     }
     const text = !appShortcuts
