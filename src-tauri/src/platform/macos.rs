@@ -46,6 +46,8 @@ pub fn setup_panel(app: &AppHandle) -> tauri::Result<()> {
             .full_screen_auxiliary()
             .into(),
     );
+    panel.set_corner_radius(12.0);
+    panel.set_transparent(true);
     Ok(())
 }
 

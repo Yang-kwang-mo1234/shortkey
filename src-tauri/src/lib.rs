@@ -81,10 +81,17 @@ pub fn run() {
             hide_panel,
             open_settings,
         ])
-        .on_window_event(|window, event| {
-            if window.label() == SETTINGS && matches!(event, WindowEvent::Destroyed) {
+        .on_window_event(|window, event| match (window.label(), event) {
+            // A click outside the panel takes the keyboard away from it.
+            (PANEL, WindowEvent::Focused(false)) => {
+                if let Err(e) = platform::hide_panel(window.app_handle()) {
+                    eprintln!("failed to hide the panel: {e}");
+                }
+            }
+            (SETTINGS, WindowEvent::Destroyed) => {
                 window.state::<AppState>().lock().mode = Mode::Normal;
             }
+            _ => {}
         })
         .setup(|app| {
             #[cfg(target_os = "macos")]
