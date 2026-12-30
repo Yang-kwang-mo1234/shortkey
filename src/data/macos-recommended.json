@@ -1,0 +1,180 @@
+{
+  "id": "recommended",
+  "title": "추천 20",
+  "groups": [
+    {
+      "id": "rec-many-windows",
+      "title": "창이 너무 많을 때",
+      "items": [
+        {
+          "id": "rec-next-window",
+          "keys": { "mods": ["cmd"], "code": "Backquote" },
+          "title": "같은 앱 창 넘기기",
+          "description": "숫자 1 왼쪽에 있는 키",
+          "keywords": ["윈도우", "전환", "다음 창"]
+        },
+        {
+          "id": "rec-hide-others",
+          "keys": { "mods": ["alt", "cmd"], "code": "KeyH" },
+          "title": "쓰는 앱만 남기기",
+          "description": "나머지 앱 창은 모두 가림",
+          "keywords": ["숨기기", "가리기", "정리"]
+        },
+        {
+          "id": "rec-fill-window",
+          "keys": { "mods": ["fn", "ctrl"], "code": "KeyF" },
+          "title": "창 꽉 채우기",
+          "description": "macOS 15부터",
+          "keywords": ["최대화", "전체", "크기"]
+        },
+        {
+          "id": "rec-tile-left",
+          "keys": { "mods": ["fn", "ctrl"], "code": "ArrowLeft" },
+          "title": "창 반쪽 붙이기",
+          "description": "→는 오른쪽 반, macOS 15부터",
+          "keywords": ["왼쪽", "분할", "화면 나누기"]
+        }
+      ]
+    },
+    {
+      "id": "rec-files",
+      "title": "파일 정리할 때",
+      "note": "Finder",
+      "bundleId": "com.apple.finder",
+      "items": [
+        {
+          "id": "rec-new-folder-with-selection",
+          "keys": { "mods": ["ctrl", "cmd"], "code": "KeyN" },
+          "title": "새 폴더로 묶기",
+          "description": "파일을 여러 개 고른 다음",
+          "keywords": ["파일 정리", "모으기", "그룹"]
+        },
+        {
+          "id": "rec-move-files",
+          "keys": { "mods": ["alt", "cmd"], "code": "KeyV" },
+          "title": "파일 옮기기",
+          "description": "먼저 ⌘C, 옮길 폴더에서",
+          "keywords": ["이동", "잘라내기", "붙여넣기"]
+        },
+        {
+          "id": "rec-open-downloads",
+          "keys": { "mods": ["alt", "cmd"], "code": "KeyL" },
+          "title": "다운로드 폴더 열기",
+          "description": "받은 파일을 찾을 때",
+          "keywords": ["내려받기", "받은 파일"]
+        },
+        {
+          "id": "rec-duplicate-file",
+          "keys": { "mods": ["cmd"], "code": "KeyD" },
+          "title": "파일 복제",
+          "description": "원본은 그대로 남음",
+          "keywords": ["복사", "사본"]
+        }
+      ]
+    },
+    {
+      "id": "rec-writing",
+      "title": "글 쓰고 고칠 때",
+      "items": [
+        {
+          "id": "rec-paste-plain-text",
+          "keys": { "mods": ["alt", "shift", "cmd"], "code": "KeyV" },
+          "title": "글자만 붙이기",
+          "description": "글꼴과 색이 따라오지 않음",
+          "keywords": ["붙여넣기", "서식 없이", "스타일 맞춤", "텍스트"]
+        },
+        {
+          "id": "rec-delete-word",
+          "keys": { "mods": ["alt"], "code": "Backspace" },
+          "title": "단어 지우기",
+          "description": "단어 하나씩 지움",
+          "keywords": ["삭제", "백스페이스"]
+        },
+        {
+          "id": "rec-line-end",
+          "keys": { "mods": ["cmd"], "code": "ArrowRight" },
+          "title": "줄 끝으로",
+          "description": "←는 줄 처음으로",
+          "keywords": ["커서", "이동", "맨 뒤"]
+        },
+        {
+          "id": "rec-look-up-word",
+          "keys": { "mods": ["ctrl", "cmd"], "code": "KeyD" },
+          "title": "단어 뜻 보기",
+          "description": "단어를 고른 다음",
+          "keywords": ["사전", "찾아보기", "번역"]
+        }
+      ]
+    },
+    {
+      "id": "rec-web",
+      "title": "웹 페이지 볼 때",
+      "note": "Safari",
+      "bundleId": "com.apple.Safari",
+      "items": [
+        {
+          "id": "rec-reopen-closed-tab",
+          "keys": { "mods": ["shift", "cmd"], "code": "KeyT" },
+          "title": "닫은 탭 살리기",
+          "description": "창째 닫았어도 가능",
+          "keywords": ["복구", "다시 열기", "되돌리기"]
+        },
+        {
+          "id": "rec-focus-address-bar",
+          "keys": { "mods": ["cmd"], "code": "KeyL" },
+          "title": "주소창으로",
+          "description": "마우스 없이 이동",
+          "keywords": ["URL", "검색창", "링크"]
+        },
+        {
+          "id": "rec-last-tab",
+          "keys": { "mods": ["cmd"], "code": "Digit9" },
+          "title": "맨 끝 탭으로",
+          "description": "⌘1~8은 앞에서부터 순서대로",
+          "keywords": ["마지막", "이동", "전환"]
+        },
+        {
+          "id": "rec-reader-view",
+          "keys": { "mods": ["shift", "cmd"], "code": "KeyR" },
+          "title": "글만 남겨 읽기",
+          "description": "읽기 도구를 지원하는 페이지에서",
+          "keywords": ["읽기 도구", "리더", "광고"]
+        }
+      ]
+    },
+    {
+      "id": "rec-urgent",
+      "title": "급할 때, 자리 비울 때",
+      "items": [
+        {
+          "id": "rec-lock-screen",
+          "keys": { "mods": ["ctrl", "cmd"], "code": "KeyQ" },
+          "title": "화면 잠그기",
+          "description": "자리에서 일어날 때",
+          "keywords": ["잠금", "자리 비움", "보안"]
+        },
+        {
+          "id": "rec-capture-to-clipboard",
+          "keys": { "mods": ["ctrl", "shift", "cmd"], "code": "Digit4" },
+          "title": "캡처해서 복사",
+          "description": "드래그한 만큼 클립보드로",
+          "keywords": ["스크린샷", "화면", "클립보드"]
+        },
+        {
+          "id": "rec-force-quit",
+          "keys": { "mods": ["alt", "cmd"], "code": "Escape" },
+          "title": "멈춘 앱 끄기",
+          "description": "목록에서 골라 강제 종료",
+          "keywords": ["강제 종료", "응답 없음", "먹통"]
+        },
+        {
+          "id": "rec-open-app-settings",
+          "keys": { "mods": ["cmd"], "code": "Comma" },
+          "title": "앱 설정 열기",
+          "description": "쓰던 앱의 설정",
+          "keywords": ["환경설정", "옵션"]
+        }
+      ]
+    }
+  ]
+}
