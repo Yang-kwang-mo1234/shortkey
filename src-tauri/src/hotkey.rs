@@ -37,13 +37,18 @@ pub trait Registrar {
     fn unregister(&mut self, accelerator: &str) -> Result<(), String>;
 }
 
-/// Registers `new` before dropping `old`, so a failure leaves `old` working.
+/// Registers `new` before dropping `old`, so a failure leaves only `old` working.
 pub fn replace(r: &mut dyn Registrar, old: &str, new: &str) -> Result<(), String> {
     if old == new {
         return Ok(());
     }
     r.register(new)?;
-    r.unregister(old)
+    r.unregister(old).inspect_err(|_| {
+        // Otherwise both keys would work.
+        if let Err(e) = r.unregister(new) {
+            eprintln!("failed to drop {new}: {e}");
+        }
+    })
 }
 
 #[cfg(test)]
@@ -53,6 +58,7 @@ mod tests {
     struct Fake {
         registered: Vec<String>,
         fail: Option<&'static str>,
+        fail_unregister: Option<&'static str>,
     }
 
     impl Fake {
@@ -60,6 +66,7 @@ mod tests {
             Self {
                 registered: vec![accelerator.into()],
                 fail: None,
+                fail_unregister: None,
             }
         }
     }
@@ -74,6 +81,9 @@ mod tests {
         }
 
         fn unregister(&mut self, accelerator: &str) -> Result<(), String> {
+            if self.fail_unregister == Some(accelerator) {
+                return Err("stuck".into());
+            }
             self.registered.retain(|a| a != accelerator);
             Ok(())
         }
@@ -98,6 +108,14 @@ mod tests {
         let mut f = Fake::with("A");
         f.fail = Some("B");
         assert!(replace(&mut f, "A", "B").is_err());
+        assert_eq!(f.registered, ["A"]);
+    }
+
+    #[test]
+    fn failed_unregister_of_old_drops_new() {
+        let mut f = Fake::with("A");
+        f.fail_unregister = Some("A");
+        assert_eq!(replace(&mut f, "A", "B"), Err("stuck".into()));
         assert_eq!(f.registered, ["A"]);
     }
 

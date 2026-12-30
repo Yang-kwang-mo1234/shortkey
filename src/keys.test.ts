@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { sets } from "./data";
 import type { Keys, Mod } from "./data/types";
-import { fromAccelerator, keyLabels, readHotkey, toAccelerator } from "./keys";
+import { acceleratorLabels, fromAccelerator, keyLabels, readHotkey, toAccelerator } from "./keys";
 
 const ev = (code: string, ...mods: Exclude<Mod, "fn">[]) => ({
   code,
@@ -34,6 +34,16 @@ test("저장 형식은 조합 키 순서와 상관없이 같음", () => {
     "Control+Alt+Shift+Command+KeyK",
   );
 });
+
+test("저장된 키 표시", () => {
+  expect(acceleratorLabels("Control+Alt+KeyK")).toEqual(["⌃", "⌥", "K"]);
+  expect(acceleratorLabels("Command+Shift+F5")).toEqual(["⇧", "⌘", "F5"]);
+});
+
+test.each(["Control+Foo+KeyK", "Ctrl+Alt+K", "Control+Alt+Nope", "Control+Alt+", "KeyK+Control"])(
+  "직접 고친 키 '%s'는 일부만 보여 주지 않고 적힌 그대로 표시",
+  (accelerator) => expect(acceleratorLabels(accelerator)).toEqual([accelerator]),
+);
 
 test("입력 판정", () => {
   expect(readHotkey(ev("ControlLeft", "ctrl")).kind).toBe("pending");

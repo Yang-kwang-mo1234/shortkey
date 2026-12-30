@@ -1,6 +1,6 @@
 import type { bridge } from "../bridge";
 import { el } from "../dom";
-import { fromAccelerator, keyLabels, readHotkey, toAccelerator } from "../keys";
+import { acceleratorLabels, readHotkey, toAccelerator } from "../keys";
 
 export type SettingsApi = Pick<
   typeof bridge,
@@ -29,7 +29,7 @@ export async function createSettings(root: HTMLElement, api: SettingsApi): Promi
   const autostartError = el("p", { role: "alert" });
 
   function showHotkey(accelerator: string) {
-    const labels = keyLabels(fromAccelerator(accelerator));
+    const labels = acceleratorLabels(accelerator);
     hotkey.replaceChildren(...labels.map((label) => el("kbd", { text: label })));
     intro.textContent = `어디서든 ${labels.join("")}를 누르면 단축키가 보여요`;
   }

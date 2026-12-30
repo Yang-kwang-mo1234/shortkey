@@ -1,12 +1,16 @@
+import type { FrontApp } from "../bridge";
 import type { Group, Shortcut, ShortcutSet } from "../data/types";
 import { el } from "../dom";
-import { fromAccelerator, keyLabels } from "../keys";
+import { acceleratorLabels, keyLabels } from "../keys";
+import { type AppShortcuts, menuGroups } from "../menu";
 import { orderGroups } from "../order";
 import { searchGroups } from "../search";
 
 export interface PanelView {
   /** Back to how the panel looks when it opens. */
-  reset(bundleId: string | null): void;
+  reset(app: FrontApp | null): void;
+  /** What the menus of the app given to `reset` contain. */
+  setAppShortcuts(shortcuts: AppShortcuts): void;
   setHotkey(accelerator: string): void;
 }
 
@@ -26,11 +30,16 @@ const SPOKEN: Record<string, string> = {
 
 export function createPanel(
   root: HTMLElement,
-  sets: ShortcutSet[],
-  on: { close(): void; settings(): void },
+  builtIn: ShortcutSet[],
+  on: { close(): void; settings(): void; allowAccess(): void },
 ): PanelView {
-  let current = sets[0];
-  let bundleId: string | null = null;
+  /** The first tab. Hidden while no app is known. */
+  const appSet: ShortcutSet = { id: "app", title: "", groups: [] };
+  const sets = [appSet, ...builtIn];
+  let current = builtIn[0];
+  let app: FrontApp | null = null;
+  /** `null` while the menus are being read. */
+  let appShortcuts: AppShortcuts | null = null;
 
   const search = el("input", {
     type: "text",
@@ -54,18 +63,50 @@ export function createPanel(
 
   function render() {
     const searching = search.value.trim() !== "";
-    const groups = searching
-      ? searchGroups(sets, search.value)
-      : orderGroups(current.groups, bundleId);
     tabs.forEach((tab, i) =>
       tab.setAttribute("aria-selected", String(!searching && sets[i] === current)),
     );
-    list.replaceChildren(
-      groups.length > 0
-        ? el("div", { class: "columns" }, ...groups.map(renderGroup))
-        : el("p", { class: "empty", role: "status", text: "찾는 단축키가 없어요" }),
-    );
     list.scrollTop = 0;
+    if (searching) {
+      const found = searchGroups(sets, search.value);
+      list.replaceChildren(
+        found.length > 0
+          ? renderGroups(found)
+          : el("p", { class: "empty", role: "status", text: "찾는 단축키가 없어요" }),
+      );
+      return;
+    }
+    const groups = orderGroups(current.groups, app?.bundleId ?? null);
+    if (current !== appSet || groups.length > 0) {
+      list.replaceChildren(renderGroups(groups));
+      return;
+    }
+    list.replaceChildren(renderNotice());
+    // Something useful to look at when the app's own shortcuts are not available.
+    if (appShortcuts)
+      list.append(renderGroups(orderGroups(builtIn[0].groups, app?.bundleId ?? null)));
+  }
+
+  function renderNotice(): HTMLElement {
+    if (appShortcuts?.status === "denied") {
+      const allow = el("button", { type: "button", text: "권한 허용하기" });
+      allow.addEventListener("click", () => on.allowAccess());
+      const text = `${app?.name}의 단축키를 보려면 설정의 ‘시스템 및 앱 보호 기능 오버라이드’에서 Shortkey를 켜 주세요`;
+      return el("div", { class: "notice", role: "status" }, el("span", { text }), allow);
+    }
+    const text = !appShortcuts
+      ? `${app?.name}의 단축키를 읽고 있어요`
+      : appShortcuts.status === "failed"
+        ? `${app?.name}의 단축키를 읽지 못했어요`
+        : `${app?.name}의 메뉴에는 단축키가 없어요`;
+    return el("p", { class: "notice", role: "status", text });
+  }
+
+  function showAppTab() {
+    const count = appSet.groups.reduce((sum, group) => sum + group.items.length, 0);
+    appSet.title = count > 0 ? `${app?.name} ${count}` : (app?.name ?? "");
+    tabs[0].textContent = appSet.title;
+    tabs[0].hidden = app === null;
   }
 
   function select(set: ShortcutSet) {
@@ -89,7 +130,7 @@ export function createPanel(
       return;
     }
     const set = e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey
-      ? sets[["Digit1", "Digit2"].indexOf(e.code)]
+      ? sets.filter((s) => s !== appSet || app)[["Digit1", "Digit2", "Digit3"].indexOf(e.code)]
       : undefined;
     if (set) {
       e.preventDefault();
@@ -98,15 +139,29 @@ export function createPanel(
   });
 
   return {
-    reset(id) {
-      bundleId = id;
-      select(sets[0]);
+    reset(next) {
+      app = next;
+      appShortcuts = null;
+      appSet.groups = [];
+      showAppTab();
+      select(app ? appSet : builtIn[0]);
       search.focus();
     },
+    setAppShortcuts(shortcuts) {
+      appShortcuts = shortcuts;
+      appSet.groups = shortcuts.status === "ok" ? menuGroups(shortcuts.items) : [];
+      showAppTab();
+      // Another tab keeps its place.
+      if (current === appSet || search.value.trim() !== "") render();
+    },
     setHotkey(accelerator) {
-      hotkey.textContent = `${keyLabels(fromAccelerator(accelerator)).join("")} 열고 닫기`;
+      hotkey.textContent = `${acceleratorLabels(accelerator).join("")} 열고 닫기`;
     },
   };
+}
+
+function renderGroups(groups: Group[]): HTMLElement {
+  return el("div", { class: "columns" }, ...groups.map(renderGroup));
 }
 
 function renderGroup(group: Group): HTMLElement {

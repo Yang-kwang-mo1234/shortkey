@@ -170,10 +170,14 @@ kbd {
 }
 
 .title {
-  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* Gives up its space before the title does. */
 .description {
+  flex-shrink: 9999;
   overflow: hidden;
   color: var(--muted);
   font-size: 12px;
@@ -187,6 +191,27 @@ kbd {
   color: var(--muted);
   font-size: 15px;
   text-align: center;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.notice button {
+  flex: none;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--accent-text);
 }
 
 .panel footer {

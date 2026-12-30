@@ -63,6 +63,17 @@ export function fromAccelerator(accelerator: string): Keys {
   return { mods: mods.map((m) => m.mod), code };
 }
 
+/**
+ * Labels for a stored hotkey. The settings file can be edited by hand, so anything
+ * `toAccelerator` would not write is shown as it is, not with the unknown parts missing.
+ */
+export function acceleratorLabels(accelerator: string): string[] {
+  const parts = accelerator.split("+");
+  const code = parts.pop()!;
+  const known = KEY_LABELS.has(code) && parts.every((p) => MODS.some((m) => m.accelerator === p));
+  return known ? keyLabels(fromAccelerator(accelerator)) : [accelerator];
+}
+
 export type RecordResult =
   /** Only modifier keys are down so far. */
   | { kind: "pending" }

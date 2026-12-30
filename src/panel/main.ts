@@ -1,16 +1,27 @@
-import { bridge } from "../bridge";
+import { bridge, type FrontApp } from "../bridge";
 import { sets } from "../data";
+import type { AppShortcuts } from "../menu";
 import { createPanel } from "./view";
 
 const panel = createPanel(document.body, sets, {
   close: () => void bridge.hidePanel(),
   settings: () => void bridge.openSettings(),
+  allowAccess: () => void bridge.requestAccess(),
 });
 
-async function open(bundleId: string | null) {
-  panel.reset(bundleId);
-  panel.setHotkey((await bridge.getSettings()).hotkey);
+let openings = 0;
+
+async function open(app: FrontApp | null) {
+  const opening = ++openings;
+  panel.reset(app);
+  void bridge.getSettings().then((settings) => panel.setHotkey(settings.hotkey));
+  if (!app) return;
+  const shortcuts = await bridge
+    .readAppShortcuts(app.pid)
+    .catch((): AppShortcuts => ({ status: "failed" }));
+  // The panel may be open over another app by now.
+  if (opening === openings) panel.setAppShortcuts(shortcuts);
 }
 
-bridge.onPanelOpened((bundleId) => void open(bundleId));
+bridge.onPanelOpened((app) => void open(app));
 void open(null);

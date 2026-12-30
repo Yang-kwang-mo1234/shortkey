@@ -63,9 +63,8 @@ impl Registrar for SystemHotkeys<'_> {
 }
 
 #[derive(Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
 struct PanelOpened {
-    bundle_id: Option<String>,
+    app: Option<platform::FrontApp>,
 }
 
 pub fn run() {
@@ -95,6 +94,8 @@ pub fn run() {
             cancel_recording,
             take_hotkey_error,
             hide_panel,
+            read_app_shortcuts,
+            request_access,
             open_settings,
             get_autostart,
             set_autostart,
@@ -214,8 +215,8 @@ fn toggle_panel(app: &AppHandle) -> tauri::Result<()> {
 
 fn open_panel(app: &AppHandle) -> tauri::Result<()> {
     // Read before showing, while the user's app is still in front.
-    let bundle_id = platform::frontmost_bundle_id();
-    app.emit_to(PANEL, "panel-opened", PanelOpened { bundle_id })?;
+    let front = platform::front_app();
+    app.emit_to(PANEL, "panel-opened", PanelOpened { app: front })?;
     platform::show_panel(app)
 }
 
@@ -282,6 +283,8 @@ fn set_hotkey(
         };
         if let Err(e) = undone {
             eprintln!("failed to restore the previous hotkey: {e}");
+            // The new key is the one that still works, so the next change has to drop it.
+            inner.registered = Some(accelerator);
         }
         return Err(SAVE_FAILED.into());
     }
@@ -314,6 +317,20 @@ fn take_hotkey_error(state: State<AppState>) -> Option<String> {
 #[tauri::command]
 fn hide_panel(app: AppHandle) -> Result<(), String> {
     close_panel(&app).map_err(|e| e.to_string())
+}
+
+/// Runs off the main thread: a slow app takes a while to answer.
+#[tauri::command(async)]
+fn read_app_shortcuts(pid: i32) -> platform::AppShortcuts {
+    platform::read_app_shortcuts(pid)
+}
+
+/// Closes the panel first, which would cover the question macOS asks.
+#[tauri::command]
+fn request_access(app: AppHandle) -> Result<(), String> {
+    close_panel(&app).map_err(|e| e.to_string())?;
+    platform::request_access();
+    Ok(())
 }
 
 #[tauri::command]

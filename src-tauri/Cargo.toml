@@ -23,6 +23,8 @@ tauri-plugin-single-instance = "2"
 [target.'cfg(target_os = "macos")'.dependencies]
 objc2 = "0.6"
 objc2-app-kit = "0.3"
+objc2-application-services = { version = "0.3.2", default-features = false, features = ["std", "libc", "HIServices", "AXError", "AXUIElement"] }
+objc2-core-foundation = { version = "0.3.2", features = ["CFArray", "CFDictionary", "CFNumber", "CFString"] }
 objc2-foundation = "0.3"
 tauri-nspanel = { git = "https://github.com/ahkohd/tauri-nspanel", rev = "6990077be81da5c319a63c62d922779e3021e7f4" }
 

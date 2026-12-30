@@ -4,6 +4,7 @@
 use objc2::MainThreadMarker;
 use objc2_app_kit::{NSApplication, NSEvent, NSScreen, NSWorkspace};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
+use serde::Serialize;
 use tauri::{AppHandle, Manager};
 use tauri_nspanel::{CollectionBehavior, ManagerExt, PanelLevel, StyleMask, WebviewWindowExt};
 
@@ -94,9 +95,26 @@ pub fn is_panel_visible(app: &AppHandle) -> bool {
         .is_ok_and(|panel| panel.is_visible())
 }
 
-pub fn frontmost_bundle_id() -> Option<String> {
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FrontApp {
+    pid: i32,
+    name: String,
+    bundle_id: Option<String>,
+}
+
+/// The app in use, or `None` if that is this app.
+pub fn front_app() -> Option<FrontApp> {
     let app = NSWorkspace::sharedWorkspace().frontmostApplication()?;
-    Some(app.bundleIdentifier()?.to_string())
+    let pid = app.processIdentifier();
+    if pid == std::process::id() as i32 {
+        return None;
+    }
+    Some(FrontApp {
+        pid,
+        name: app.localizedName()?.to_string(),
+        bundle_id: app.bundleIdentifier().map(|id| id.to_string()),
+    })
 }
 
 /// The part of the mouse's monitor not covered by the menu bar and Dock.
