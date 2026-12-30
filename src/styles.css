@@ -197,3 +197,72 @@ kbd {
   color: var(--muted);
   font-size: 12px;
 }
+
+/* Settings window */
+
+.settings {
+  padding: 20px 24px;
+}
+
+.settings p {
+  margin: 0;
+}
+
+.settings .intro {
+  padding-bottom: 18px;
+  font-size: 15px;
+}
+
+.settings section {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings h2 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings [data-hotkey],
+.settings label {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.settings button {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+.settings button:hover {
+  border-color: var(--muted);
+}
+
+.settings [role="switch"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* Keeps its height while empty, so the window does not jump. */
+.settings [role="status"] {
+  min-height: 1.4em;
+  margin-top: 8px;
+  color: var(--accent);
+}
+
+.settings [role="status"].error,
+.settings [role="alert"] {
+  color: var(--error);
+}

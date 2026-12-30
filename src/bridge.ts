@@ -14,6 +14,8 @@ export const bridge = {
   cancelRecording: () => invoke<void>("cancel_recording"),
   hidePanel: () => invoke<void>("hide_panel"),
   openSettings: () => invoke<void>("open_settings"),
+  getAutostart: () => invoke<boolean>("get_autostart"),
+  setAutostart: (on: boolean) => invoke<void>("set_autostart", { on }),
   onPanelOpened(cb: (bundleId: string | null) => void): void {
     void listen<{ bundleId: string | null }>("panel-opened", (e) => cb(e.payload.bundleId));
   },

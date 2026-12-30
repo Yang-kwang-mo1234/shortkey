@@ -2,7 +2,7 @@
 //! run on the main thread; Tauri setup, sync commands and hotkey events do.
 
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSEvent, NSScreen, NSWorkspace};
+use objc2_app_kit::{NSApplication, NSEvent, NSScreen, NSWorkspace};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use tauri::{AppHandle, Manager};
 use tauri_nspanel::{CollectionBehavior, ManagerExt, PanelLevel, StyleMask, WebviewWindowExt};
@@ -60,8 +60,26 @@ pub fn show_panel(app: &AppHandle) -> tauri::Result<()> {
             .as_panel()
             .setFrame_display(panel_frame(work_area), true);
     }
+    // `return_focus` hides the whole app, which would keep the panel hidden too.
+    if let Some(mtm) = MainThreadMarker::new() {
+        let app = NSApplication::sharedApplication(mtm);
+        if app.isHidden() {
+            app.unhideWithoutActivation();
+        }
+    }
     panel.show_and_make_key();
     Ok(())
+}
+
+/// Gives the keyboard back to the app used before, if this app took it. The
+/// panel never does, but the settings window and a second launch do.
+pub fn return_focus() {
+    if let Some(mtm) = MainThreadMarker::new() {
+        let app = NSApplication::sharedApplication(mtm);
+        if app.isActive() {
+            app.hide(None);
+        }
+    }
 }
 
 pub fn hide_panel(app: &AppHandle) -> tauri::Result<()> {

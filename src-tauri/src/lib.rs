@@ -1,12 +1,17 @@
 mod hotkey;
 mod platform;
 mod settings;
+mod tray;
 
 use std::path::PathBuf;
 use std::sync::{Mutex, MutexGuard};
 
 use serde::Serialize;
-use tauri::{AppHandle, Emitter, Manager, State, WindowEvent};
+use tauri::menu::{Menu, PredefinedMenuItem, Submenu};
+use tauri::{
+    AppHandle, Emitter, Manager, RunEvent, State, WebviewUrl, WebviewWindowBuilder, WindowEvent,
+};
+use tauri_plugin_autostart::ManagerExt as _;
 use tauri_plugin_global_shortcut::{GlobalShortcutExt, ShortcutState};
 
 use hotkey::{Action, Mode, Registrar};
@@ -16,6 +21,7 @@ const PANEL: &str = "panel";
 const SETTINGS: &str = "settings";
 const REGISTER_FAILED: &str = "이 키를 등록하지 못했어요. 다른 키를 눌러 주세요";
 const SAVE_FAILED: &str = "설정을 저장하지 못했어요";
+const AUTOSTART_FAILED: &str = "자동 실행을 바꾸지 못했어요";
 
 struct AppState {
     settings_path: PathBuf,
@@ -64,7 +70,17 @@ struct PanelOpened {
 
 pub fn run() {
     tauri::Builder::default()
+        // Has to be the first plugin, so that a second copy exits before doing anything.
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            // Called on a background thread, where touching a window crashes the app.
+            let handle = app.clone();
+            let result = app.run_on_main_thread(move || {
+                report("open the panel", open_panel(&handle));
+            });
+            report("reach the main thread", result);
+        }))
         .plugin(tauri_nspanel::init())
+        .plugin(tauri_plugin_autostart::Builder::new().build())
         .plugin(
             tauri_plugin_global_shortcut::Builder::new()
                 .with_handler(|app, _shortcut, event| {
@@ -80,16 +96,18 @@ pub fn run() {
             take_hotkey_error,
             hide_panel,
             open_settings,
+            get_autostart,
+            set_autostart,
         ])
+        .menu(edit_menu)
         .on_window_event(|window, event| match (window.label(), event) {
             // A click outside the panel takes the keyboard away from it.
             (PANEL, WindowEvent::Focused(false)) => {
-                if let Err(e) = platform::hide_panel(window.app_handle()) {
-                    eprintln!("failed to hide the panel: {e}");
-                }
+                report("hide the panel", platform::hide_panel(window.app_handle()));
             }
             (SETTINGS, WindowEvent::Destroyed) => {
                 window.state::<AppState>().lock().mode = Mode::Normal;
+                platform::return_focus();
             }
             _ => {}
         })
@@ -97,22 +115,62 @@ pub fn run() {
             #[cfg(target_os = "macos")]
             app.set_activation_policy(tauri::ActivationPolicy::Accessory);
             platform::setup_panel(app.handle())?;
+            tray::setup_tray(app.handle())?;
             setup_hotkey(app.handle())?;
             Ok(())
         })
-        .run(tauri::generate_context!())
-        .expect("error while running tauri application");
+        .build(tauri::generate_context!())
+        .expect("error while building tauri application")
+        .run(|app, event| {
+            // macOS reports a second launch this way instead of starting a second copy.
+            #[cfg(target_os = "macos")]
+            if let RunEvent::Reopen { .. } = event {
+                report("open the panel", open_panel(app));
+            }
+        });
+}
+
+/// Only editing commands. With Quit and Close here, ⌘Q and ⌘W would act before
+/// the settings page can refuse them as a hotkey.
+fn edit_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
+    let edit = Submenu::with_items(
+        app,
+        "편집",
+        true,
+        &[
+            &PredefinedMenuItem::undo(app, Some("실행 취소"))?,
+            &PredefinedMenuItem::cut(app, Some("오려두기"))?,
+            &PredefinedMenuItem::copy(app, Some("복사"))?,
+            &PredefinedMenuItem::paste(app, Some("붙여넣기"))?,
+            &PredefinedMenuItem::select_all(app, Some("모두 선택"))?,
+        ],
+    )?;
+    Menu::with_items(app, &[&edit])
+}
+
+fn report<E: std::fmt::Display>(what: &str, result: Result<(), E>) {
+    if let Err(e) = result {
+        eprintln!("failed to {what}: {e}");
+    }
 }
 
 fn setup_hotkey(app: &AppHandle) -> tauri::Result<()> {
     let settings_path = app.path().app_config_dir()?.join("settings.json");
-    let settings = settings::load(&settings_path);
+    let mut settings = settings::load(&settings_path);
+    let first_run = !settings.onboarded;
     let result = SystemHotkeys(app).register(&settings.hotkey);
     let failed = result.is_err();
     if let Err(e) = &result {
         eprintln!("failed to register {}: {e}", settings.hotkey);
     }
 
+    if first_run {
+        settings.onboarded = true;
+        report(
+            "save the settings",
+            settings::save(&settings_path, &settings),
+        );
+    }
     app.manage(AppState {
         settings_path,
         inner: Mutex::new(Inner {
@@ -123,7 +181,7 @@ fn setup_hotkey(app: &AppHandle) -> tauri::Result<()> {
             settings,
         }),
     });
-    if failed {
+    if failed || first_run {
         show_settings(app)?;
     }
     Ok(())
@@ -143,14 +201,12 @@ fn on_hotkey(app: &AppHandle, pressed: bool) {
         Action::Confirmed => app.emit_to(SETTINGS, "hotkey-confirmed", ()),
         Action::Ignore => Ok(()),
     };
-    if let Err(e) = result {
-        eprintln!("failed to handle the hotkey: {e}");
-    }
+    report("handle the hotkey", result);
 }
 
 fn toggle_panel(app: &AppHandle) -> tauri::Result<()> {
     if platform::is_panel_visible(app) {
-        platform::hide_panel(app)
+        close_panel(app)
     } else {
         open_panel(app)
     }
@@ -163,12 +219,29 @@ fn open_panel(app: &AppHandle) -> tauri::Result<()> {
     platform::show_panel(app)
 }
 
-fn show_settings(app: &AppHandle) -> tauri::Result<()> {
-    if let Some(window) = app.get_webview_window(SETTINGS) {
-        window.show()?;
-        window.set_focus()?;
+fn close_panel(app: &AppHandle) -> tauri::Result<()> {
+    platform::hide_panel(app)?;
+    // Without another window, this app would keep the keyboard to itself.
+    if app.get_webview_window(SETTINGS).is_none() {
+        platform::return_focus();
     }
     Ok(())
+}
+
+fn show_settings(app: &AppHandle) -> tauri::Result<()> {
+    let window = match app.get_webview_window(SETTINGS) {
+        Some(window) => window,
+        None => WebviewWindowBuilder::new(app, SETTINGS, WebviewUrl::App("settings.html".into()))
+            .title("Shortkey 설정")
+            .inner_size(460.0, 260.0)
+            .resizable(false)
+            .maximizable(false)
+            .center()
+            .build()?,
+    };
+    window.unminimize()?;
+    window.show()?;
+    window.set_focus()
 }
 
 #[tauri::command]
@@ -240,10 +313,29 @@ fn take_hotkey_error(state: State<AppState>) -> Option<String> {
 
 #[tauri::command]
 fn hide_panel(app: AppHandle) -> Result<(), String> {
-    platform::hide_panel(&app).map_err(|e| e.to_string())
+    close_panel(&app).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
 fn open_settings(app: AppHandle) -> Result<(), String> {
     show_settings(&app).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_autostart(app: AppHandle) -> Result<bool, String> {
+    app.autolaunch().is_enabled().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn set_autostart(app: AppHandle, on: bool) -> Result<(), String> {
+    let autolaunch = app.autolaunch();
+    let result = if on {
+        autolaunch.enable()
+    } else {
+        autolaunch.disable()
+    };
+    result.map_err(|e| {
+        eprintln!("failed to change autostart: {e}");
+        AUTOSTART_FAILED.into()
+    })
 }
