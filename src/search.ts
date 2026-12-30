@@ -14,10 +14,22 @@ const COMPOUNDS: Record<string, string> = {
 
 const MOD_NAMES: Record<Mod, string[]> = {
   cmd: ["command", "cmd"],
-  alt: ["option", "alt"],
+  alt: ["option", "opt", "alt"],
   ctrl: ["control", "ctrl"],
   shift: ["shift"],
   fn: ["fn"],
+};
+
+const MOD_SYMBOLS: Record<string, Mod> = { "⌃": "ctrl", "⌥": "alt", "⇧": "shift", "⌘": "cmd" };
+
+/** Names to find a key by, besides its label. */
+const KEY_NAMES: Record<string, string[]> = {
+  ArrowLeft: ["left"],
+  ArrowRight: ["right"],
+  ArrowUp: ["up"],
+  ArrowDown: ["down"],
+  Backspace: ["delete", "backspace"],
+  Escape: ["escape"],
 };
 
 /**
@@ -39,13 +51,16 @@ export function toJamo(text: string): string {
 /** Matching shortcuts from every set, in set order, without empty groups. */
 export function searchGroups(sets: ShortcutSet[], query: string): Group[] {
   const needle = toJamo(query);
+  const combo = parseCombo(query);
+  const matches = (item: Shortcut) =>
+    matchesText(item, needle) || (combo !== null && matchesCombo(item, combo));
   return sets
     .flatMap((set) => set.groups)
-    .map((group) => ({ ...group, items: group.items.filter((item) => matches(item, needle)) }))
+    .map((group) => ({ ...group, items: group.items.filter(matches) }))
     .filter((group) => group.items.length > 0);
 }
 
-function matches(item: Shortcut, needle: string): boolean {
+function matchesText(item: Shortcut, needle: string): boolean {
   return [
     item.title,
     item.description,
@@ -53,4 +68,36 @@ function matches(item: Shortcut, needle: string): boolean {
     keyLabels(item.keys).join(""),
     ...item.keys.mods.flatMap((mod) => MOD_NAMES[mod]),
   ].some((text) => toJamo(text).includes(needle));
+}
+
+interface Combo {
+  mods: Mod[];
+  key?: string;
+}
+
+/** Reads a query like "cmd c" or "⌘⇧4", in any order. `null` if it is not a key combination. */
+function parseCombo(query: string): Combo | null {
+  const words = query
+    .toLowerCase()
+    .replace(/[⌃⌥⇧⌘]/g, (symbol) => ` ${MOD_SYMBOLS[symbol]} `)
+    .split(/[\s+]+/)
+    .filter(Boolean);
+  const mods = words.map(toMod).filter((mod) => mod !== undefined);
+  const others = words.filter((word) => !toMod(word));
+  if (mods.length === 0 || others.length > 1) return null;
+  return { mods, key: others[0] };
+}
+
+function toMod(name: string): Mod | undefined {
+  return (Object.keys(MOD_NAMES) as Mod[]).find((mod) => MOD_NAMES[mod].includes(name));
+}
+
+function matchesCombo({ keys }: Shortcut, { mods, key }: Combo): boolean {
+  if (!mods.every((mod) => keys.mods.includes(mod))) return false;
+  if (key === undefined) return true;
+  const label = keyLabels({ mods: [], code: keys.code })[0].toLowerCase();
+  // One letter has to be the key itself. Longer names also match while being typed.
+  return [label, ...(KEY_NAMES[keys.code] ?? [])].some((name) =>
+    key.length === 1 ? name === key : name.startsWith(key),
+  );
 }
