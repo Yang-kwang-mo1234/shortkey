@@ -21,6 +21,8 @@ export const bridge = {
   startRecording: () => invoke<void>("start_recording"),
   cancelRecording: () => invoke<void>("cancel_recording"),
   hidePanel: () => invoke<void>("hide_panel"),
+  /** False while the search field is not ready to take text. */
+  activateInput: () => invoke<boolean>("activate_input"),
   readAppShortcuts: (pid: number) => invoke<AppShortcuts>("read_app_shortcuts", { pid }),
   requestAccess: () => invoke<void>("request_access"),
   openSettings: () => invoke<void>("open_settings"),

@@ -2,7 +2,7 @@
 //! run on the main thread; Tauri setup, sync commands and hotkey events do.
 
 use objc2::MainThreadMarker;
-use objc2_app_kit::{NSApplication, NSEvent, NSScreen, NSWorkspace};
+use objc2_app_kit::{NSApplication, NSEvent, NSScreen, NSTextInputContext, NSView, NSWorkspace};
 use objc2_foundation::{NSPoint, NSRect, NSSize};
 use serde::Serialize;
 use tauri::{AppHandle, Manager};
@@ -68,8 +68,52 @@ pub fn show_panel(app: &AppHandle) -> tauri::Result<()> {
             app.unhideWithoutActivation();
         }
     }
-    panel.show_and_make_key();
+    // Not `show_and_make_key`: it gives the keys to the view around the web view,
+    // which has no input source to switch.
+    let window = app
+        .get_webview_window(PANEL_LABEL)
+        .ok_or(tauri::Error::WindowNotFound)?;
+    window.with_webview(|webview| {
+        // SAFETY: Tauri runs this on the main thread with its live `WKWebView`.
+        let view = unsafe { &*webview.inner().cast::<NSView>() };
+        if let Some(window) = view.window() {
+            window.makeFirstResponder(Some(view));
+        }
+    })?;
+    panel.order_front_regardless();
+    panel.make_key_window();
     Ok(())
+}
+
+/// Connects the focused text field to the input source. macOS does this by itself
+/// only for the active app, which the panel's app is not, so switching between
+/// Korean and English would not reach the field. Returns false while no text field
+/// has the focus: WebKit has no input context until then.
+pub fn activate_input(app: &AppHandle) -> bool {
+    let Ok(panel) = app.get_webview_panel(PANEL_LABEL) else {
+        return false;
+    };
+    let Some(mtm) = MainThreadMarker::new() else {
+        return false;
+    };
+    let Some(context) = panel
+        .as_panel()
+        .firstResponder()
+        .and_then(|responder| responder.downcast::<NSView>().ok())
+        .and_then(|view| view.inputContext())
+    else {
+        return false;
+    };
+    let connected = NSTextInputContext::currentInputContext(mtm).as_ref() == Some(&context);
+    #[cfg(debug_assertions)]
+    eprintln!(
+        "search field: already connected: {connected}, input source: {:?}",
+        context.selectedKeyboardInputSource()
+    );
+    if !connected {
+        context.activate();
+    }
+    true
 }
 
 /// Gives the keyboard back to the app used before, if this app took it. The
