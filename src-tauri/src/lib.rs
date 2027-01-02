@@ -94,6 +94,7 @@ pub fn run() {
             cancel_recording,
             take_hotkey_error,
             hide_panel,
+            activate_input,
             read_app_shortcuts,
             request_access,
             open_settings,
@@ -317,6 +318,11 @@ fn take_hotkey_error(state: State<AppState>) -> Option<String> {
 #[tauri::command]
 fn hide_panel(app: AppHandle) -> Result<(), String> {
     close_panel(&app).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn activate_input(app: AppHandle) -> bool {
+    platform::activate_input(&app)
 }
 
 /// Runs off the main thread: a slow app takes a while to answer.

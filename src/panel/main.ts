@@ -1,6 +1,7 @@
 import { bridge, type FrontApp } from "../bridge";
 import { sets } from "../data";
 import type { AppShortcuts } from "../menu";
+import { connectKeyboard } from "./input";
 import { createPanel } from "./view";
 
 const panel = createPanel(document.body, sets, {
@@ -24,4 +25,5 @@ async function open(app: FrontApp | null) {
 }
 
 bridge.onPanelOpened((app) => void open(app));
+window.addEventListener("focus", () => void connectKeyboard(bridge.activateInput));
 void open(null);
